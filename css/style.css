@@ -1114,3 +1114,7 @@ html.touring .sec-line li.on > .sl-main .sl-name { opacity: 1; transform: transl
 .dl-cards.has-main .dl-card:not(.dl-main) span { display: none; }
 .dl-apple { margin-top: 26px; color: var(--muted); font-size: 14px; }
 .dl-cards.has-main .dl-card:not(.dl-main) em { white-space: nowrap; }
+
+/* Phones: nothing may widen the page (animations sliding in, the plugin marquee), or Android zooms the whole page out */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }

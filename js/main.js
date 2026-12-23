@@ -995,8 +995,10 @@
 		// scroll snapping: when the wheel (or a swipe) stops, the page settles onto the nearest point of interest, leaning
 		// the way you were scrolling. Deep inside something taller than the screen, it leaves you where you are.
 		let lastY = scrollY, travel = 0;
+		// phones and touch screens scroll freely: snapping is only for the wheel on a computer (the tour still glides)
+		const touchy = matchMedia('(pointer: coarse)').matches || innerWidth < 820;
 		const snap = () => {
-			if (auto || reduce) return;
+			if (auto || reduce || touchy) return;
 			// the next point the way you were scrolling pulls you on to it (up to most of a screen away); one behind you
 			// only takes you back if you've barely passed it
 			const ahead = innerHeight * .8, behind = innerHeight * .2;
