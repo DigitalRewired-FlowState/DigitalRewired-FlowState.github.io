@@ -1118,3 +1118,6 @@ html.touring .sec-line li.on > .sl-main .sl-name { opacity: 1; transform: transl
 /* Phones: nothing may widen the page (animations sliding in, the plugin marquee), or Android zooms the whole page out */
 html, body { overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* The plan buttons are hidden until Membership can be bought (the plans and prices still show) */
+.membership .mb-btn { display: none !important; }
