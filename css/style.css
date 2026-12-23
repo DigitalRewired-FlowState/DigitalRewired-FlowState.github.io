@@ -1121,3 +1121,4 @@ html, body { overflow-x: hidden; }
 
 /* The plan buttons are hidden until Membership can be bought (the plans and prices still show) */
 .membership .mb-btn { display: none !important; }
+.mb-beta-free { margin: 14px 0 4px; padding: 10px 14px; border-radius: 14px; text-align: center; font-weight: 700; color: #7CF0C4; background: rgba(61, 214, 155, .12); border: 1px solid rgba(61, 214, 155, .35); }
