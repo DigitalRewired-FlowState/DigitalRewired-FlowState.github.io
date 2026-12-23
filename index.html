@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>FlowState · Everything you work on, in one flow</title>
+	<meta name="description" content="FlowState puts every tool you use in tabs, groups them into projects, and keeps your phone and PC in sync over your own Wi-Fi. With PROTO, your offline AI. No ads. No tracking.">
+	<meta name="theme-color" content="#141415">
+	<meta property="og:title" content="FlowState">
+	<meta property="og:description" content="Everything you work on, in one flow. For Windows and Android.">
+	<meta property="og:image" content="assets/screens/widgets.webp">
+	<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+	<!-- three.js for the hero's flowing waves -->
+	<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+	<div class="page-bg" id="pageBg" aria-hidden="true"></div>
+	<div class="progress" aria-hidden="true"><i></i></div>
+
+	<!-- ============ NAV ============ -->
+	<header class="nav" id="nav">
+		<a class="brand" href="#top" aria-label="FlowState home">
+			<img src="assets/logo.svg" alt="" width="34" height="26"><span>FlowState</span>
+		</a>
+		<nav class="nav-links" id="navLinks" aria-label="Main">
+			<a href="#why">Why FlowState</a>
+			<a href="#tour">Tour</a>
+			<a href="#proto">PROTO</a>
+			<a href="#phone">Phone</a>
+			<a href="#present">Present</a>
+			<a href="#membership">Membership</a>
+			<a href="#privacy">Privacy</a>
+		</nav>
+		<a class="btn btn-primary nav-cta" href="#download">Download</a>
+		<button class="nav-menu" id="navMenu" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i></button>
+	</header>
+
+	<main id="top">
+		<!-- ============ HERO ============ -->
+		<section class="hero">
+			<canvas id="hero3d" aria-hidden="true"></canvas>
+			<div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+			<div class="hero-inner">
+				<p class="pill" data-reveal><span class="dot"></span>For Windows and Android</p>
+				<h1 class="hero-title">
+					<span class="line" data-reveal>Everything you work on.</span>
+					<span class="line grad" data-reveal style="--d:.12s">In one flow.</span>
+				</h1>
+				<p class="hero-sub" data-reveal style="--d:.24s">Think of it as a browser for everything. Your tabs don’t have to be web pages: open notes, boards, drawings and timers right beside the web, or add whole new kinds of tabs from the Marketplace. Be creative and make it your own.</p>
+				<div class="hero-ctas" data-reveal style="--d:.36s">
+					<a class="btn btn-primary btn-lg" id="heroDl" href="#download">Download FlowState</a>
+					<a class="btn btn-ghost btn-lg" href="#play-tour" data-play-tour><span class="tour-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>Take the tour</a>
+				</div>
+			</div>
+			<div class="hero-device" id="heroDevice">
+				<div class="window">
+					<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>FlowState · Launch Week</span></div>
+					<img src="assets/screens/widgets.webp" alt="FlowState's Widgets page: word goal, to-dos and cards done, words this week, focus time, streak, time flies and your week" width="2160" height="1350" fetchpriority="high">
+				</div>
+				<img class="hero-phone" src="assets/screens/phone-home.webp" alt="FlowState on a phone" width="780" height="1688" loading="lazy">
+			</div>
+			<a class="scroll-hint" href="#why" aria-label="Scroll down"><i></i></a>
+		</section>
+
+		<!-- ============ WHY ============ -->
+		<section class="section" id="why">
+			<div class="wrap">
+				<p class="eyebrow" data-reveal>Why FlowState</p>
+				<h2 class="h2" data-reveal>Stop juggling apps.<br><span class="grad">Start flowing.</span></h2>
+				<div class="cards3">
+					<article class="card tilt" data-reveal>
+						<div class="card-ico" style="--c:#4F7BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M8 5v4"/></svg></div>
+						<h3>Every tool is a tab</h3>
+						<p>Open a Kanban board, a writer, a calculator, a drawing, a focus timer or a web page, side by side like browser tabs. Switch in a tap.</p>
+					</article>
+					<article class="card tilt" data-reveal style="--d:.1s">
+						<div class="card-ico" style="--c:#D33CF5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+						<h3>Projects keep it together</h3>
+						<p>Give each project its own tabs, colour, background and history. Switch project and your whole workspace switches with you.</p>
+					</article>
+					<article class="card tilt" data-reveal style="--d:.2s">
+						<div class="card-ico" style="--c:#22D3EE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><path d="M6 18h6"/></svg></div>
+						<h3>PC and phone, in sync</h3>
+						<p>Link your phone with a QR code. Everything syncs straight between your devices over your own Wi-Fi, with no cloud account.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- a statement that fills with colour as you scroll through it -->
+		<section class="statement" data-statement aria-label="Your notes, boards, web pages and ideas. Finally, all in one flow."><div class="wrap"><p>Your notes, boards, web pages and ideas. Finally, all in one flow.</p></div></section>
+
+		<!-- ============ TOUR (sticky story) ============ -->
+		<section class="tour" id="tour">
+			<div class="wrap tour-grid">
+				<div class="tour-steps">
+					<p class="eyebrow" data-reveal>The tour</p>
+					<h2 class="h2" data-reveal>A workspace that<br><span class="grad">moves with you.</span></h2>
+					<div class="step" data-shot="home">
+						<span class="step-n">01</span>
+						<h3>Home, at a glance</h3>
+						<p>Your greeting, a search for everything, and today's tabs with a preview of each one. Earlier days line up on the side.</p>
+					</div>
+					<div class="step" data-shot="kanban">
+						<span class="step-n">02</span>
+						<h3>Plugins that do the work</h3>
+						<p>Boards and cards, a writer for long documents, a beautiful calculator, a focus timer and more. Each one opens as a tab.</p>
+					</div>
+					<div class="step" data-shot="widgets">
+						<span class="step-n">03</span>
+						<h3>Widgets and your calendar</h3>
+						<p>See words written, to-dos and cards done, focus time and your streak. The calendar shows what you worked on, day by day.</p>
+					</div>
+					<div class="step" data-shot="market">
+						<span class="step-n">04</span>
+						<h3>A Marketplace to grow it</h3>
+						<p>Add new plugins and bundles for designers, developers, musicians and more. Install on one device and it's on all of them.</p>
+					</div>
+					<div class="step" data-shot="settings">
+						<span class="step-n">05</span>
+						<h3>Make it yours</h3>
+						<p>Your theme colour, backgrounds, visual effects, slideshows with transitions, and a full screen that's just your work.</p>
+					</div>
+				</div>
+				<div class="tour-stage" aria-hidden="true">
+					<div class="tour-screen window">
+						<div class="window-bar"><i></i><i></i><i></i><span id="tourLabel">Home</span></div>
+						<div class="tour-imgs">
+							<img src="assets/screens/home.webp" data-shot="home" class="on" alt="" loading="lazy" width="2160" height="1350">
+							<img src="assets/screens/kanban.webp" data-shot="kanban" alt="" loading="lazy" width="2160" height="1350">
+							<img src="assets/screens/widgets.webp" data-shot="widgets" alt="" loading="lazy" width="2160" height="1350">
+							<img src="assets/screens/market.webp" data-shot="market" alt="" loading="lazy" width="2160" height="1350">
+							<img src="assets/screens/settings.webp" data-shot="settings" alt="" loading="lazy" width="2160" height="1350">
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ PROTO ============ -->
+		<section class="section proto" id="proto">
+			<div class="wrap proto-grid">
+				<div class="proto-orb-wrap" aria-hidden="true">
+					<canvas class="proto-face" data-protoface data-size="1"></canvas>
+					<span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+				</div>
+				<div>
+					<p class="eyebrow" data-reveal>Meet PROTO</p>
+					<h2 class="h2" data-reveal>Your AI companion.<br><span class="grad">Fully offline.</span></h2>
+					<p class="lead" data-reveal>Just ask. PROTO opens the right plugin, starts a timer, plans your day or tells you what's left to do in a project. It can talk out loud and listen too.</p>
+					<ul class="ticks" data-reveal>
+						<li>Runs on your own device, even without the internet</li>
+						<li>Remembers what matters to you, and lets you forget anything</li>
+						<li>Everything PROTO knows stays offline on your devices</li>
+					</ul>
+				</div>
+			</div>
+			<div class="wrap">
+				<!-- PROTO at work: three short demos, played like an album -->
+				<div class="reel pd-reel" id="protoReel">
+					<div class="reel-track">
+						<div class="reel-slide" data-pdemo="timer">
+							<div class="pd-window" role="img" aria-label="A demo: asking PROTO for a 10 minute timer, then opening it from the pop-up">
+								<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>FlowState · Launch Week</span></div>
+								<div class="pd-stage">
+									<div class="pd-home-view" data-view="home">
+										<div class="pd-orb"><canvas data-protoface></canvas></div>
+										<div class="pd-chat" data-chat></div>
+										<div class="pd-prompt"><span class="pd-typed" data-typed></span><span class="pd-send" data-send></span></div>
+									</div>
+									<span class="pd-newtab" data-newtab hidden style="--c:#FF6B5C"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></i><b data-newtab-name></b></span>
+									<div class="pd-view pd-timer" data-view="timer" hidden>
+										<div class="pd-pm-modes"><span class="on">Focus</span><span>Short break</span><span>Long break</span></div>
+										<div class="pd-pm-time" data-clock>10:00</div>
+										<div class="pd-pm-bar"><i data-ring></i></div>
+										<p class="pd-pm-done">0 focus sessions done today</p>
+									</div>
+									<div class="pd-toast" data-toast hidden><span class="pd-toast-ico" style="--c:#FF6B5C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span><b>Timer started</b><small>10 minutes · Focus Timer</small></span><i>Open</i></div>
+									<svg class="pd-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+								</div>
+							</div>
+						</div>
+						<div class="reel-slide" data-pdemo="kanban">
+							<div class="pd-window" role="img" aria-label="A demo: asking PROTO to make a new, empty Kanban board, then opening it">
+								<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>FlowState · Launch Week</span></div>
+								<div class="pd-stage">
+									<div class="pd-home-view" data-view="home">
+										<div class="pd-orb"><canvas data-protoface></canvas></div>
+										<div class="pd-chat" data-chat></div>
+										<div class="pd-prompt"><span class="pd-typed" data-typed></span><span class="pd-send" data-send></span></div>
+									</div>
+									<span class="pd-newtab" data-newtab hidden style="--c:#A78BFA"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></i><b data-newtab-name></b></span>
+									<div class="pd-view pd-board" data-view="kanban" hidden>
+										<div class="pd-kb-top"><div><p class="pd-kb-title">Launch plan</p><p class="pd-kb-sub">0 of 0 done</p></div><span class="pd-kb-search">Search cards, notes and #tags…</span></div>
+										<div class="pd-kb-board"><div class="pd-kb-list" style="--kc:#FFB547"><div class="pd-kb-h"><i></i><b>Ideas</b><small>0</small></div><div class="pd-kb-in"><span>Add a card…</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></em></div><div class="pd-kb-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a card</div></div><div class="pd-kb-list" style="--kc:#7B9BFF"><div class="pd-kb-h"><i></i><b>Currently Working</b><small>0</small></div><div class="pd-kb-in"><span>Add a card…</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></em></div><div class="pd-kb-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a card</div></div><div class="pd-kb-list" style="--kc:#2BD99B"><div class="pd-kb-h"><i></i><b>Finished</b><small>0</small></div><div class="pd-kb-in"><span>Add a card…</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></em></div><div class="pd-kb-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a card</div></div><div class="pd-kb-list" style="--kc:#C08BFF"><div class="pd-kb-h"><i></i><b>Signed Off</b><small>0</small></div><div class="pd-kb-in"><span>Add a card…</span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></em></div><div class="pd-kb-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a card</div></div><span class="pd-kb-addlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div>
+									</div>
+									<div class="pd-toast" data-toast hidden><span class="pd-toast-ico" style="--c:#8B5CF6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></span><span><b>Kanban created</b><small>Launch plan · in Launch Week</small></span><i>Open</i></div>
+									<svg class="pd-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+								</div>
+							</div>
+						</div>
+						<div class="reel-slide" data-pdemo="brain">
+							<div class="pd-window" role="img" aria-label="A demo: PROTO's brain, with made-up example memories joining up">
+								<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>FlowState · Launch Week</span></div>
+								<div class="pd-stage">
+									<div class="pd-home-view" data-view="home">
+										<div class="pd-orb"><canvas data-protoface></canvas></div>
+										<div class="pd-chat" data-chat></div>
+										<div class="pd-prompt"><span class="pd-typed" data-typed></span><span class="pd-send" data-send></span></div>
+									</div>
+									<span class="pd-newtab" data-newtab hidden style="--c:#A96BFF"><i></i><b data-newtab-name></b></span>
+									<div class="pd-view pd-brain" data-view="brain" hidden>
+										<p class="pd-brain-head"><b>PROTO’S BRAIN</b><small data-brain-count>0 memories · 0 connections · stored offline on your PC</small></p>
+										<span class="pd-brain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+										<div class="pd-graph"><svg class="pd-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line data-link="you-dog" x1="50" y1="46" x2="26" y2="30"/><line data-link="dog-walks" x1="26" y1="30" x2="18" y2="56"/><line data-link="you-colour" x1="50" y1="46" x2="70" y2="24"/><line data-link="you-launch" x1="50" y1="46" x2="74" y2="58"/><line data-link="launch-party" x1="74" y1="58" x2="58" y2="78"/><line data-link="you-pta" x1="50" y1="46" x2="34" y2="80"/><line data-link="pta-weather" x1="34" y1="80" x2="14" y2="84"/><line data-link="colour-synth" x1="70" y1="24" x2="88" y2="38"/><line data-link="walks-pta" x1="18" y1="56" x2="34" y2="80"/></svg><span class="pd-node m" data-node="you" style="left:50%;top:46%"><i></i><b>You</b></span><span class="pd-node m" data-node="dog" style="left:26%;top:30%"><i></i><b>Your cat, Luna</b></span><span class="pd-node m" data-node="walks" style="left:18%;top:56%"><i></i><b>Feeds Luna at 7</b></span><span class="pd-node m" data-node="colour" style="left:70%;top:24%"><i></i><b>Favourite colour: teal</b></span><span class="pd-node m" data-node="launch" style="left:74%;top:58%"><i></i><b>Launch Week</b></span><span class="pd-node m" data-node="party" style="left:58%;top:78%"><i></i><b>Launch party on Friday</b></span><span class="pd-node f" data-node="pta" style="left:34%;top:80%"><i></i><b>Learning Spanish</b></span><span class="pd-node f" data-node="weather" style="left:14%;top:84%"><i></i><b>Spanish verbs</b></span><span class="pd-node f" data-node="synth" style="left:88%;top:38%"><i></i><b>Jazz</b></span></div>
+										<div class="pd-brain-note"><b>PROTO learns on his own</b><span><i class="m"></i>What he picks up about you while you talk</span><span><i class="f"></i>Everything you ask him to research</span><small>Automatically, as he goes. Nothing to set up.</small></div>
+										<div class="pd-brain-zoom"><span>+</span><span>−</span><span>◎</span></div>
+									</div>
+									
+									<svg class="pd-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+								</div>
+							</div>
+						</div>
+					
+						<div class="reel-slide" data-pdemo="imagine">
+							<div class="pd-window" role="img" aria-label="A demo: asking PROTO to imagine a drawing of the galaxy">
+								<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>FlowState · Launch Week</span></div>
+								<div class="pd-stage">
+									<div class="pd-home-view" data-view="home">
+										<div class="pd-orb"><canvas data-protoface></canvas></div>
+										<div class="pd-chat" data-chat></div>
+										<div class="pd-prompt"><span class="pd-typed" data-typed></span><span class="pd-send" data-send></span></div>
+									</div>
+									<span class="pd-newtab" data-newtab hidden style="--c:#A96BFF"><i></i><b data-newtab-name></b></span>
+									<span class="pd-hidden-note" hidden></span>
+									
+									<svg class="pd-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="reel-nav">
+						<div class="reel-dots" role="tablist" aria-label="PROTO demos">
+							<button class="reel-dot on" role="tab" aria-selected="true" aria-label="Start a 10 minute timer"></button>
+							<button class="reel-dot" role="tab" aria-selected="false" aria-label="Make a new Kanban board"></button>
+							<button class="reel-dot" role="tab" aria-selected="false" aria-label="PROTO's brain"></button>
+							<button class="reel-dot" role="tab" aria-selected="false" aria-label="Imagine a drawing of the galaxy"></button>
+						</div>
+						<p class="reel-cap" data-reel-cap>“Start a 10 minute timer”</p>
+					</div>
+				</div>
+				<div class="pf-grid"><div class="pf-card" data-reveal style="--d:0.00s;--c:#8B5CF6"><div class="pf-float" aria-hidden="true"><i class="pf-mini"><b></b><b></b></i></div><b>He floats wherever you are</b><span>PROTO isn’t stuck on one page. He floats over your tabs, drifts out of the way and comes when you call, on your PC and your phone.</span></div><div class="pf-card" data-reveal style="--d:0.06s;--c:#22D3EE"><div class="pf-wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div><b>Intelligent dictation</b><span>Just talk. Say “Hey PROTO” first if you like, say “shhh” to pause him, and he sends your words the moment you stop talking.</span></div><div class="pf-card" data-reveal style="--d:0.12s;--c:#FF4FD8"><div class="pf-sliders" aria-hidden="true"><span><em>Age</em><i style="--v:35%"></i></span><span><em>Pitch</em><i style="--v:55%"></i></span><span><em>Speed</em><i style="--v:48%"></i></span><span><em>Realism</em><i style="--v:80%"></i></span></div><b>Choose how he sounds</b><span>A natural voice or your device’s own, female or male, with his age, pitch, speed and realism set exactly how you like.</span></div><div class="pf-card" data-reveal style="--d:0.18s;--c:#FFB547"><div class="pf-pick" aria-hidden="true"><span>Quick<small>0.8 GB</small></span><span class="on">Balanced<small>2 GB</small></span><span>Smartest<small>4.7 GB</small></span></div><b>Choose how smart he is</b><span>Pick the brain that suits your PC: Quick (0.8 GB), Balanced (2 GB) or Smartest (4.7 GB). All of them run offline.</span></div><div class="pf-card" data-reveal style="--d:0.24s;--c:#2BD99B"><div class="pf-pick" aria-hidden="true"><span>Fast<small>75 MB</small></span><span>Balanced<small>142 MB</small></span><span class="on">Accurate<small>466 MB</small></span></div><b>Choose your dictation model</b><span>Pick how well he hears you: Fast (75 MB), Balanced (142 MB) or Accurate (466 MB). It downloads once and runs offline.</span></div></div>
+			</div>
+		</section>
+
+		<!-- ============ PLUGINS ============ -->
+		<section class="section plugins" id="plugins">
+			<div class="wrap center">
+				<p class="eyebrow" data-reveal>Plugins</p>
+				<h2 class="h2" data-reveal>One app.<br><span class="grad">Every tool you need.</span></h2>
+				<p class="lead" data-reveal>Start with the essentials and add more from the Marketplace whenever you like.</p>
+			</div>
+			<div class="marquee" aria-label="Some of FlowState's plugins">
+				<div class="marquee-row">
+					<span class="chip" style="--c:#A970FF">Kanban</span><span class="chip" style="--c:#E8C07A">Writer</span><span class="chip" style="--c:#FFB547">Calculator</span><span class="chip" style="--c:#FF4FD8">Drawing</span><span class="chip" style="--c:#2BD99B">Todo List</span><span class="chip" style="--c:#FF5C7A">Focus Timer</span><span class="chip" style="--c:#FFA94D">Brainstorm</span><span class="chip" style="--c:#FFD452">Quick Notes</span>
+					<span class="chip" style="--c:#A970FF" aria-hidden="true">Kanban</span><span class="chip" style="--c:#E8C07A" aria-hidden="true">Writer</span><span class="chip" style="--c:#FFB547" aria-hidden="true">Calculator</span><span class="chip" style="--c:#FF4FD8" aria-hidden="true">Drawing</span><span class="chip" style="--c:#2BD99B" aria-hidden="true">Todo List</span><span class="chip" style="--c:#FF5C7A" aria-hidden="true">Focus Timer</span><span class="chip" style="--c:#FFA94D" aria-hidden="true">Brainstorm</span><span class="chip" style="--c:#FFD452" aria-hidden="true">Quick Notes</span>
+				</div>
+				<div class="marquee-row rev">
+					<span class="chip" style="--c:#4F7BFF">Browser</span><span class="chip" style="--c:#22D3EE">Image Preview</span><span class="chip" style="--c:#FF6B5B">Stop Watch</span><span class="chip" style="--c:#7B5CFF">Roll Dice</span><span class="chip" style="--c:#2BD99B">Calendar</span><span class="chip" style="--c:#D33CF5">Widgets</span><span class="chip" style="--c:#1FE0FF">Slideshows</span><span class="chip" style="--c:#FF4FD8">PROTO</span>
+					<span class="chip" style="--c:#4F7BFF" aria-hidden="true">Browser</span><span class="chip" style="--c:#22D3EE" aria-hidden="true">Image Preview</span><span class="chip" style="--c:#FF6B5B" aria-hidden="true">Stop Watch</span><span class="chip" style="--c:#7B5CFF" aria-hidden="true">Roll Dice</span><span class="chip" style="--c:#2BD99B" aria-hidden="true">Calendar</span><span class="chip" style="--c:#D33CF5" aria-hidden="true">Widgets</span><span class="chip" style="--c:#1FE0FF" aria-hidden="true">Slideshows</span><span class="chip" style="--c:#FF4FD8" aria-hidden="true">PROTO</span>
+				</div>
+			</div>
+			<div class="wrap duo">
+				<figure class="window" data-reveal>
+					<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kanban</span></div>
+					<img src="assets/screens/kanban.webp" alt="A Kanban board with Ideas, Currently Working, Finished and Signed Off lists" loading="lazy" width="2160" height="1350">
+				</figure>
+				<figure class="window" data-reveal style="--d:.12s">
+					<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Calculator</span></div>
+					<img src="assets/screens/calc.webp" alt="The Calculator plugin with its keypad" loading="lazy" width="2160" height="1350">
+				</figure>
+			</div>
+		</section>
+
+		<!-- ============ PHONE ============ -->
+		<section class="section phone" id="phone">
+			<div class="wrap center">
+				<p class="eyebrow" data-reveal>On your phone</p>
+				<h2 class="h2" data-reveal>Made for your hand,<br><span class="grad">not squeezed in.</span></h2>
+				<p class="lead" data-reveal>A floating bar takes you between Home, your open Tabs, something New, PROTO and your Projects. Every page is full screen, and holding anything brings up its menu.</p>
+			</div>
+			<div class="phones" id="phones">
+				<figure class="device"><img src="assets/screens/phone-tabs.webp" alt="Open tabs as cards on the phone" loading="lazy" width="780" height="1688"></figure>
+				<figure class="device"><img src="assets/screens/phone-home.webp" alt="The phone's Home with today's tabs" loading="lazy" width="780" height="1688"></figure>
+				<figure class="device"><img src="assets/screens/phone-new.webp" alt="Opening something new on the phone" loading="lazy" width="780" height="1688"></figure>
+				<figure class="device"><img src="assets/screens/phone-projects.webp" alt="Projects on the phone" loading="lazy" width="780" height="1688"></figure>
+			</div>
+		</section>
+
+		<!-- a statement that fills with colour as you scroll through it -->
+		<section class="statement" data-statement aria-label="Your PC and your phone, in perfect step. Every change, everywhere, instantly."><div class="wrap"><p>Your PC and your phone, in perfect step. Every change, everywhere, instantly.</p></div></section>
+
+		<!-- ============ LIVE APP REFLECTION ============ -->
+		<section class="section sync" id="sync">
+			<div class="wrap center">
+				<p class="eyebrow" data-reveal>Live app reflection</p>
+				<h2 class="h2" data-reveal>Do it on your PC.<br><span class="grad">See it on your phone. Instantly.</span></h2>
+				<p class="lead" data-reveal>FlowState mirrors itself between your devices in real time. Add a card, drop in pictures or give a project a new look on one, and it's already there on the other, live.</p>
+			</div>
+			<div class="wrap">
+				<!-- three short demos, played one after another like an album: dots underneath show which one is on -->
+				<div class="reel" id="reel">
+					<div class="reel-track">
+						<!-- 1. a card added on the PC shows up on the phone -->
+						<div class="reel-slide" data-demo="kanban">
+							<div class="mirror" aria-label="A demo: a card added on the PC appears on the phone straight away" role="img">
+								<div class="mr-pc">
+									<div class="mr-pc-screen">
+										<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kanban · Launch Week</span></div>
+										<div class="mr-board">
+											<div class="mr-list" style="--c:#FFB547"><div class="mr-list-h"><i></i>Ideas</div>
+												<div class="mr-add"><span class="mr-input" data-pc-input></span><b>↵</b></div>
+												<div class="mr-cards" data-pc-list></div>
+											</div>
+											<div class="mr-list" style="--c:#4F7BFF"><div class="mr-list-h"><i></i>Working on</div>
+												<div class="mr-cards"><div class="mr-card">Landing page</div><div class="mr-card">App store pictures</div></div>
+											</div>
+											<div class="mr-list hide-s" style="--c:#2BD99B"><div class="mr-list-h"><i></i>Finished</div>
+												<div class="mr-cards"><div class="mr-card">Logo and colours</div></div>
+											</div>
+										</div>
+										<svg class="mr-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+									</div>
+									<div class="mr-pc-stand" aria-hidden="true"></div>
+									<span class="mr-label">PC</span>
+								</div>
+								<div class="mr-link" aria-hidden="true"><span class="mr-live"><i></i>Live</span><div class="mr-beam"><i data-packet></i></div><span class="mr-wifi">Your own Wi-Fi</span></div>
+								<div class="mr-phone">
+									<div class="mr-phone-screen">
+										<div class="mr-phone-top"><b>Kanban</b><small>Launch Week</small></div>
+										<div class="mr-list" style="--c:#FFB547"><div class="mr-list-h"><i></i>Ideas</div><div class="mr-cards" data-phone-list></div></div>
+										<div class="mr-list" style="--c:#4F7BFF"><div class="mr-list-h"><i></i>Working on</div><div class="mr-cards"><div class="mr-card">Landing page</div></div></div>
+									</div>
+									<span class="mr-label">Phone</span>
+								</div>
+								<div class="syncpop" data-syncpop aria-hidden="true"></div>
+							</div>
+						</div>
+
+						<!-- 2. pictures uploaded on the phone show up on the PC -->
+						<div class="reel-slide" data-demo="photos">
+							<div class="mirror" aria-label="A demo: pictures added on the phone appear in Image Preview on the PC" role="img">
+								<div class="mr-pc">
+									<div class="mr-pc-screen">
+										<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Image Preview · Cape Town trip</span></div>
+										<div class="ip-pc"><div class="ip-grid" data-pc-grid></div></div>
+									</div>
+									<div class="mr-pc-stand" aria-hidden="true"></div>
+									<span class="mr-label">PC</span>
+								</div>
+								<div class="mr-link" aria-hidden="true"><span class="mr-live"><i></i>Live</span><div class="mr-beam"><i data-packet></i></div><span class="mr-wifi">Your own Wi-Fi</span></div>
+								<div class="mr-phone">
+									<div class="mr-phone-screen ip-phone">
+										<div class="mr-phone-top"><b>Image Preview</b><small>Cape Town trip</small></div>
+										<div class="ip-add" data-ip-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add pictures</div>
+										<div class="ip-grid" data-phone-grid></div>
+										<div class="ip-sheet" data-sheet>
+											<div class="ip-sheet-h"><b>Choose pictures</b><small data-sheet-count>0 chosen</small></div>
+											<div class="ip-grid" data-pick></div>
+											<div class="ip-sheet-btn" data-sheet-btn>Add</div>
+										</div>
+										<span class="mr-touch" data-touch aria-hidden="true"></span>
+									</div>
+									<span class="mr-label">Phone</span>
+								</div>
+								<div class="syncpop" data-syncpop aria-hidden="true"></div>
+							</div>
+						</div>
+
+						<!-- 3. the project's look changed on the PC changes on the phone -->
+						<div class="reel-slide" data-demo="look">
+							<div class="mirror" aria-label="A demo: changing a project's background, colour and icon on the PC changes them on the phone" role="img">
+								<div class="mr-pc">
+									<div class="mr-pc-screen">
+										<div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Project Settings · Launch Week</span></div>
+										<div class="ps-mock">
+											<div class="ps-nav"><span>General</span><span class="on">Appearance</span><span>Tabs</span><span>History</span><span>PROTO</span></div>
+											<div class="ps-panel">
+												<div class="ps-row"><b>Colour</b><div class="ps-sw" data-swatches></div></div>
+												<div class="ps-row"><b>Icon</b><div class="ps-icons" data-icons></div></div>
+												<div class="ps-row ps-col"><b>Background</b><div class="ps-bgs" data-bgs></div></div>
+											</div>
+										</div>
+										<svg class="mr-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+									</div>
+									<div class="mr-pc-stand" aria-hidden="true"></div>
+									<span class="mr-label">PC</span>
+								</div>
+								<div class="mr-link" aria-hidden="true"><span class="mr-live"><i></i>Live</span><div class="mr-beam"><i data-packet></i></div><span class="mr-wifi">Your own Wi-Fi</span></div>
+								<div class="mr-phone">
+									<div class="mr-phone-screen ph-home" data-home>
+										<div class="ph-bg" data-home-bg></div>
+										<div class="ph-head"><span class="ph-ico" data-home-ico></span><span><small>Project</small><b>Launch Week</b></span></div>
+										<div class="ph-pills"><span class="on">History</span><span>New</span><span>Widgets</span></div>
+										<div class="ph-tiles"><span><i></i>Notes</span><span><i></i>Kanban</span><span><i></i>Timer</span><span><i></i>To-dos</span><span><i></i>Writer</span><span><i></i>Pictures</span></div>
+										<div class="ph-bar"><span class="on"><i></i>Home</span><span><i></i>Tabs</span><span class="ph-plus">+</span><span><i></i>PROTO</span><span><i></i>Projects</span></div>
+									</div>
+									<span class="mr-label">Phone</span>
+								</div>
+								<div class="syncpop" data-syncpop aria-hidden="true"></div>
+							</div>
+						</div>
+					</div>
+					<div class="reel-nav">
+						<div class="reel-dots" role="tablist" aria-label="Demos">
+							<button class="reel-dot on" role="tab" aria-selected="true" aria-label="Add a card on your PC"></button>
+							<button class="reel-dot" role="tab" aria-selected="false" aria-label="Upload pictures from your phone"></button>
+							<button class="reel-dot" role="tab" aria-selected="false" aria-label="Change the project's look"></button>
+						</div>
+						<p class="reel-cap" data-reel-cap>Add a card on your PC</p>
+					</div>
+				</div>
+				<div class="sync-facts">
+					<div class="sf" data-reveal><span class="sf-ico" style="--c:#2BD99B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></span><b>Works offline</b><span>No internet and no cloud account needed. Your PC and phone talk to each other directly.</span></div>
+					<div class="sf" data-reveal style="--d:.1s"><span class="sf-ico" style="--c:#4F7BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Your own Wi-Fi</b><span>Everything travels over your own network and nowhere else. A small sync server on your PC keeps it going, even with the app closed.</span></div>
+					<div class="sf" data-reveal style="--d:.15s"><span class="sf-ico" style="--c:#7B5CFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></span><b>Encrypted, every time</b><span>Everything is sealed with AES-256, the strongest standard encryption in the world. Every sync agrees on brand-new keys and throws them away afterwards.</span></div>
+					<div class="sf" data-reveal style="--d:.2s"><span class="sf-ico" style="--c:#FF4FD8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4"/></svg></span><b>Link with a QR code</b><span>Scan the code from either side: the phone can scan the PC, or the PC's camera can scan the phone. That's it.</span></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ PRESENTATIONS ============ -->
+		<section class="section present" id="present">
+			<div class="wrap center">
+				<p class="eyebrow" data-reveal>Presentations</p>
+				<h2 class="h2" data-reveal>Your tabs are the slides.<br><span class="grad">Press play.</span></h2>
+				<p class="lead" data-reveal>Boards, notes, widgets, web pages: FlowState plays a project's tabs one after another, full screen, on a loop. Show your team where things stand, or leave it running on a big screen. On your PC and on your phone.</p>
+			</div>
+			<div class="wrap">
+				<div class="pres" id="pres" aria-label="A demo: FlowState playing a project's tabs as a slideshow on a PC and a phone" role="img">
+					<div class="pres-pc">
+						<div class="pres-screen" data-stage="pc">
+							<div class="pres-slides">
+								<img src="assets/screens/kanban.webp" alt="" loading="lazy" decoding="async">
+								<img src="assets/screens/widgets.webp" alt="" loading="lazy" decoding="async">
+								<img src="assets/screens/calendar.webp" alt="" loading="lazy" decoding="async">
+								<img src="assets/screens/calc.webp" alt="" loading="lazy" decoding="async">
+							</div>
+							<div class="pres-wave" aria-hidden="true"></div>
+							<div class="pres-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-count>1 / 4</span><svg class="pres-ring"><rect pathLength="100"/></svg></div>
+						</div>
+						<div class="pres-stand" aria-hidden="true"></div>
+						<div class="pres-how"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd><span>on your PC</span></div>
+					</div>
+					<div class="pres-phone">
+						<div class="pres-screen" data-stage="phone">
+							<div class="pres-slides">
+								<img src="assets/screens/phone-new.webp" alt="" loading="lazy" decoding="async">
+								<img src="assets/screens/phone-projects.webp" alt="" loading="lazy" decoding="async">
+								<img src="assets/screens/phone-tabs.webp" alt="" loading="lazy" decoding="async">
+							</div>
+							<div class="pres-wave" aria-hidden="true"></div>
+							<div class="pres-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-count>1 / 3</span><svg class="pres-ring"><rect pathLength="100"/></svg></div>
+						</div>
+						<div class="pres-how"><span class="pres-press"></span><span>Long-press a tab, then Play Slideshow</span></div>
+					</div>
+				</div>
+				<!-- the five transitions: pick one and the demo uses it -->
+				<div class="fx-pick" role="radiogroup" aria-label="Transition effects">
+					<span class="fx-label">Transition</span>
+					<button class="fx on" data-fx="auto" role="radio" aria-checked="true">All five</button>
+					<button class="fx" data-fx="crossfade" role="radio" aria-checked="false">Crossfade</button>
+					<button class="fx" data-fx="slide" role="radio" aria-checked="false">Slide</button>
+					<button class="fx" data-fx="wipe" role="radio" aria-checked="false">Wipe</button>
+					<button class="fx" data-fx="zoom" role="radio" aria-checked="false">Zoom</button>
+					<button class="fx" data-fx="circle" role="radio" aria-checked="false">Circle</button>
+				</div>
+				<div class="pres-feats">
+					<div class="pf" data-reveal><span class="sf-ico" style="--c:#4F7BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 4 6 4 9s-1 6-4 9M12 3C9 6 8 9 8 12s1 6 4 9M3 12h18"/></svg></span><b>A wave of light</b><span>A shimmering wave sweeps across the screen when the show starts, and back the other way when it ends.</span></div>
+					<div class="pf" data-reveal style="--d:.05s"><span class="sf-ico" style="--c:#FF4FD8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18M12 5v14"/></svg></span><b>Five transitions</b><span>Turn on Transition Effects and choose Crossfade, Slide, Wipe, Zoom or Circle, each with its own speed. Pick which way they travel with the arrow pad.</span></div>
+					<div class="pf" data-reveal style="--d:.1s"><span class="sf-ico" style="--c:#2BD99B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><b>A countdown you can see</b><span>The slide number sits in the corner, and its border fills up clockwise until the next slide comes. Each slide stays up for 0.1 to 15 seconds.</span></div>
+					<div class="pf" data-reveal style="--d:.15s"><span class="sf-ico" style="--c:#FFB547"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><b>Full screen on play</b><span>The show takes over the whole screen as it starts, and gives it back when it stops.</span></div>
+					<div class="pf" data-reveal style="--d:.2s"><span class="sf-ico" style="--c:#22D3EE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg></span><b>Only the slide on screen plays sound</b><span>Turn it on and every other tab goes quiet until the show ends.</span></div>
+					<div class="pf" data-reveal style="--d:.25s"><span class="sf-ico" style="--c:#8B5CF6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l15 11-6.5 1.2L16 21l-2.6 1.2-3.6-6.6L4 20z"/></svg></span><b>The pointer steps aside</b><span>Turn it on and the mouse pointer hides while you present. Move it to bring it back, and it hides again after 10 seconds.</span></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ WHAT IS FLOWSTATE (a dictionary definition) ============ -->
+		<section class="section define" id="meaning">
+			<div class="wrap define-wrap">
+				<p class="eyebrow" data-reveal>What is FlowState?</p>
+				<h2 class="define-word" data-reveal>flow<span aria-hidden="true">·</span>state</h2>
+				<p class="define-say" data-reveal><i>/ˈfləʊ ˌsteɪt/</i><b>noun</b></p>
+				<ol class="define-list">
+					<li data-reveal><span>1</span><p>The feeling of being completely absorbed in what you’re doing: focused, energised and enjoying it, while time seems to disappear.</p></li>
+					<li data-reveal style="--d:.12s"><span>2</span><p>The app that keeps everything you work on together, so you can get into that feeling, and stay there.</p></li>
+				</ol>
+				<p class="define-eg" data-reveal style="--d:.24s">“I opened FlowState after lunch, and the whole afternoon just flowed.”</p>
+			</div>
+		</section>
+
+		<!-- ============ MEMBERSHIP (the same as the app's Membership page) ============ -->
+		<section class="section membership" id="membership">
+			<div class="wrap">
+				<div class="mb-hero" data-reveal>
+					<div class="mb-hero-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+					<p class="mb-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg>FlowState Premium</p>
+					<h2 class="h2">Your flow, <em>everywhere</em>.<br>With <em>everyone</em>.</h2>
+					<p class="lead">Cloud saves on our servers, live collaboration with anyone, anywhere, and plugins included. Pick the plan that fits how you work.</p>
+					<div class="mb-perks"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M6 19h11.5"/></svg>Cloud saves</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg>Work together live</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8v13"/><path d="M12 8c-1.5-3-5-4-5.5-2S9 8 12 8c3 0 6-1 5.5-2S13.5 5 12 8z"/></svg>Plugins included</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Encrypted</span></div>
+					<div class="mb-switch" role="radiogroup" aria-label="Billing">
+						<button class="on" type="button" role="radio" aria-checked="true" data-bill="m">Monthly</button>
+						<button type="button" role="radio" aria-checked="false" data-bill="y">Yearly <i>2 months free</i></button>
+					</div>
+				</div>
+				<div class="mb-free" data-reveal>
+					<div class="mb-free-ico" aria-hidden="true">🌱</div>
+					<div class="mb-free-text"><p class="mb-free-kicker">Free forever, for everyone</p>
+						<h3>No money? You can still make everything.</h3>
+						<p>FlowState will always be free to use. Paying only adds the cloud, teamwork and the big studios, so solo makers and students never get locked out.</p></div>
+					<ul class="mb-free-list">
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>The whole app, on your PC and phone</li>
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>33 plugins free, like Calendar, Habits, Quick Notes and Focus Timer</li>
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sync between your devices through your own PC</li>
+						<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No ads, no tracking, no time limit</li>
+					</ul>
+				</div>
+				<div class="mb-grid" id="mbGrid">
+					<article class="mb-card" data-reveal style="--d:0.00s;--a:#3DD6FF;--b:#2A7BFF">
+						<div class="mb-top"><span class="mb-ico" aria-hidden="true">💧</span><div><h3>Ripple</h3><p>Keep everything safe, everywhere</p></div></div>
+						<div class="mb-price"><b data-m="R39" data-y="R390">R39</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+						<p class="mb-note-line" data-m="or R390 a year, 2 months free" data-y="That’s R32 a month, R78 saved">or R390 a year, 2 months free</p>
+						<button class="btn mb-btn" type="button" data-join="Ripple">Choose Ripple</button>
+						<p class="mb-lead">Your work, saved in the cloud</p>
+						<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>10 GB of cloud saves on Digital Rewired’s servers</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sync anywhere, even when your PC is off</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Every device you own, no limit</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>7-day version history: undo any day</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Share a project with a view-only link</span></li></ul>
+					</article>
+					<article class="mb-card" data-reveal style="--d:0.07s;--a:#5B8CFF;--b:#7B5CFF">
+						<div class="mb-top"><span class="mb-ico" aria-hidden="true">🌊</span><div><h3>Stream</h3><p>Work on projects with other people</p></div></div>
+						<div class="mb-price"><b data-m="R79" data-y="R790">R79</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+						<p class="mb-note-line" data-m="or R790 a year, 2 months free" data-y="That’s R66 a month, R158 saved">or R790 a year, 2 months free</p>
+						<button class="btn mb-btn" type="button" data-join="Stream">Choose Stream</button>
+						<p class="mb-lead">Everything in Ripple, plus</p>
+						<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>100 GB of cloud storage</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Live collaboration: up to 3 people in a project at once</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>30-day version history</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>1 bundle of your choice, included</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>10% off everything in the Marketplace</span></li></ul>
+					</article>
+					<article class="mb-card hot" data-reveal style="--d:0.14s;--a:#FF4FA3;--b:#FF9A3D">
+						<div class="mb-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>Hottest right now</div><div class="mb-top"><span class="mb-ico" aria-hidden="true">🔥</span><div><h3>Wave</h3><p>For creators and small teams</p></div></div>
+						<div class="mb-price"><b data-m="R149" data-y="R1 490">R149</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+						<p class="mb-note-line" data-m="or R1 490 a year, 2 months free" data-y="That’s R124 a month, R298 saved">or R1 490 a year, 2 months free</p>
+						<button class="btn mb-btn" type="button" data-join="Wave">Get Wave</button>
+						<p class="mb-lead">Everything in Stream, plus</p>
+						<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>250 GB of cloud storage</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Up to 10 people in a project, live, from anywhere</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>See who’s there and what they change as it happens</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>90-day version history</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>3 bundles of your choice, included</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>25% off everything in the Marketplace</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Early access to new plugins</span></li></ul>
+					</article>
+					<article class="mb-card" data-reveal style="--d:0.21s;--a:#FFD36B;--b:#7B5CFF">
+						<div class="mb-top"><span class="mb-ico" aria-hidden="true">👑</span><div><h3>Ocean</h3><p>All of FlowState, now and forever</p></div></div>
+						<div class="mb-price"><b data-m="R299" data-y="R2 990">R299</b><span data-m="/ month" data-y="/ year">/ month</span></div>
+						<p class="mb-note-line" data-m="or R2 990 a year, 2 months free" data-y="That’s R249 a month, R598 saved">or R2 990 a year, 2 months free</p>
+						<button class="btn mb-btn" type="button" data-join="Ocean">Choose Ocean</button>
+						<p class="mb-lead">Everything in Wave, plus</p>
+						<ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>1 TB of cloud storage</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Every plugin and every bundle, included</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Every future plugin, the day it comes out</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited collaborators in every project</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>1-year version history</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Priority support from Digital Rewired</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Exclusive themes and a member badge</span></li></ul>
+					</article>
+				</div>
+				<div class="mb-show">
+					<article class="mb-panel" data-reveal style="--a:#3DD6FF;--b:#2A7BFF">
+						<div class="mb-vis mb-vis-cloud" aria-hidden="true"><div class="mb-cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 16.9"/><path d="M6 19h11.5"/></svg></div><span class="mb-dev" style="--i:0">💻</span><span class="mb-dev" style="--i:1">📱</span><span class="mb-dev" style="--i:2">🖥️</span><span class="mb-dev" style="--i:3">📱</span><i class="mb-pulse"></i><i class="mb-pulse" style="animation-delay:1.2s"></i></div>
+						<h3>Saved in the cloud</h3><p>Every project, safe on our servers and synced to all your devices, wherever you are. Your PC doesn’t need to be on.</p>
+					</article>
+					<article class="mb-panel" data-reveal style="--d:.08s;--a:#FF4FA3;--b:#FF9A3D">
+						<div class="mb-vis mb-vis-team" aria-hidden="true"><div class="mb-doc"><i></i><i></i><i></i><i></i></div><span class="mb-cur" style="--c:#3DD6FF;--i:0"><svg viewBox="0 0 24 24"><path d="M4 3l7 17 2.5-7L21 10z"/></svg><b>Ana</b></span><span class="mb-cur" style="--c:#FFD36B;--i:1"><svg viewBox="0 0 24 24"><path d="M4 3l7 17 2.5-7L21 10z"/></svg><b>Sam</b></span><span class="mb-cur" style="--c:#2BD99B;--i:2"><svg viewBox="0 0 24 24"><path d="M4 3l7 17 2.5-7L21 10z"/></svg><b>Lee</b></span></div>
+						<h3>Work together, live</h3><p>Invite anyone into a project and build it at the same time, from anywhere in the world. See who’s there and what they change.</p>
+					</article>
+					<article class="mb-panel" data-reveal style="--d:.16s;--a:#FFD36B;--b:#7B5CFF">
+						<div class="mb-vis mb-vis-plugins" aria-hidden="true"><span style="--i:0">📝</span><span style="--i:1">🎵</span><span style="--i:2">🎮</span><span style="--i:3">📊</span><span style="--i:4">🎨</span><span style="--i:5">🗓️</span><span style="--i:6">💻</span><span style="--i:7">🏋️</span><span style="--i:8">📐</span></div>
+						<h3>Everything, included</h3><p>Bundles come with your plan, and Ocean opens every plugin FlowState has, plus every one still to come.</p>
+					</article>
+				</div>
+				<p class="mb-soon-note">Membership is on its way. Prices are in ZAR (South African Rand) and may change before launch.</p>
+				<div class="mb-sec-head" data-reveal><h3>Our promises</h3><small>Honest deals, made to be useful</small></div>
+				<div class="mb-promises"><div class="mb-pcard" data-reveal style="--d:0.00s"><span>🤝</span><b>No tricks</b><p>No hidden fees, no fake countdowns, no pressure. The price you see is the price you pay.</p></div><div class="mb-pcard" data-reveal style="--d:0.05s"><span>🔔</span><b>A heads-up before you pay</b><p>We remind you a few days before every renewal, so you’re never charged by surprise.</p></div><div class="mb-pcard" data-reveal style="--d:0.10s"><span>✋</span><b>Stop in one tap</b><p>Cancel any time from Settings, no phone calls, no questions, no hoops.</p></div><div class="mb-pcard" data-reveal style="--d:0.15s"><span>📦</span><b>Your work stays yours</b><p>Everything you make stays on your devices, plan or no plan, and you can take it with you.</p></div><div class="mb-pcard" data-reveal style="--d:0.20s"><span>🙈</span><b>Never sold, never shown ads</b><p>We don’t sell your data or fill FlowState with ads. Members pay for the service, not with their privacy.</p></div><div class="mb-pcard" data-reveal style="--d:0.25s"><span>🌱</span><b>Free stays free</b><p>What’s free today stays free. We won’t take a free feature away to sell it back to you.</p></div></div>
+				<div class="mb-sec-head" data-reveal><h3>Compare plans</h3><small>Each plan gives you everything in the one before it</small></div>
+				<div class="mb-compare-scroll" data-reveal><table class="mb-compare"><thead><tr><th></th><th class="" style="--a:#2BD99B"><span>🌱</span>Free</th><th class="" style="--a:#3DD6FF"><span>💧</span>Ripple</th><th class="" style="--a:#5B8CFF"><span>🌊</span>Stream</th><th class="hot" style="--a:#FF4FA3"><span>🔥</span>Wave</th><th class="" style="--a:#FFD36B"><span>👑</span>Ocean</th></tr></thead><tbody><tr><td>The whole FlowState app, PC and phone</td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="hot"><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>Built-in plugins and every free plugin</td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="hot"><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>Sync with your own PC</td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="hot"><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>No ads, no tracking</td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="hot"><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>Cloud storage</td><td class=""><span>Your own PC</span></td><td class=""><span>10 GB</span></td><td class=""><span>100 GB</span></td><td class="hot"><span>250 GB</span></td><td class=""><span>1 TB</span></td></tr><tr><td>Sync anywhere, PC on or off</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="hot"><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>Version history</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><span>7 days</span></td><td class=""><span>30 days</span></td><td class="hot"><span>90 days</span></td><td class=""><span>1 year</span></td></tr><tr><td>People in a project at once</td><td class=""><span>Just you</span></td><td class=""><span>Just you</span></td><td class=""><span>Up to 3</span></td><td class="hot"><span>Up to 10</span></td><td class=""><span>Unlimited</span></td></tr><tr><td>Live presence and changes</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="hot"><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>Bundles included</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><span>1 of your choice</span></td><td class="hot"><span>3 of your choice</span></td><td class=""><span>All of them</span></td></tr><tr><td>Plugins included</td><td class=""><span>All the free ones</span></td><td class=""><span>All the free ones</span></td><td class=""><span>All the free ones</span></td><td class="hot"><span>All the free ones</span></td><td class=""><span>Every plugin</span></td></tr><tr><td>Future plugins</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class="hot"><span>Early access</span></td><td class=""><span>Included, day one</span></td></tr><tr><td>Marketplace discount</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><span>10%</span></td><td class="hot"><span>25%</span></td><td class=""><span>Everything’s included</span></td></tr><tr><td>Priority support</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class="hot"><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr><tr><td>Exclusive themes and badge</td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class="hot"><i class="mb-no" aria-label="No"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg></i></td><td class=""><i class="mb-yes" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr></tbody></table></div>
+				<div class="mb-sec-head" data-reveal><h3>Questions</h3></div>
+				<div class="mb-faq" data-reveal><details class="mb-q"><summary>What’s the difference between Membership and Home Cloud?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Home Cloud keeps your files on a server in your own home. Membership saves your FlowState projects on Digital Rewired’s servers, so they sync from anywhere, and lets other people work in them with you.</p></details><details class="mb-q"><summary>Do I need Membership to use FlowState?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Never. FlowState is free forever: the whole app, its built-in plugins, every free plugin, and syncing through your own PC. Membership is there when you want the cloud, teamwork or the bigger studios.</p></details><details class="mb-q"><summary>Is my work private?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Your projects are encrypted before they leave your device. Only you and the people you invite can open them.</p></details><details class="mb-q"><summary>What happens if I stop?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Your work stays on your devices. Cloud copies are kept for 30 days so you can download them or come back.</p></details><details class="mb-q"><summary>Can I change plans?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes, up or down at any time. Moving up starts straight away; moving down starts at your next payment.</p></details></div>
+			</div>
+			<div class="mb-toast" role="status" aria-live="polite" hidden></div>
+		</section>
+
+		<!-- ============ PRIVACY ============ -->
+		<section class="section privacy" id="privacy">
+			<div class="wrap">
+				<p class="eyebrow center" data-reveal>Privacy</p>
+				<h2 class="h2 center" data-reveal>Yours. <span class="grad">Completely.</span></h2>
+				<div class="big3">
+					<div class="big" data-reveal><b>No ads</b><span>Not now, not ever.</span></div>
+					<div class="big" data-reveal style="--d:.1s"><b>No tracking</b><span>No analytics or tracking data is ever sent.</span></div>
+					<div class="big" data-reveal style="--d:.2s"><b>No cloud</b><span>Everything stays on your own devices.</span></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ DOWNLOAD ============ -->
+		<section class="section download" id="download">
+			<div class="wrap center">
+				<img class="dl-logo" src="assets/logo.svg" alt="" width="120" height="92" data-reveal>
+				<h2 class="h2" data-reveal>Ready to <span class="grad">flow?</span></h2>
+				<p class="lead" data-reveal>Free to download. Start on your PC, then link your phone.</p>
+				<div class="dl-cards" id="dlCards">
+					<a class="dl-card tilt" data-os="windows" href="https://github.com/digitalrewiredflowstate-sketch/flowstate-releases/releases/latest/download/FlowState-Setup.exe" data-reveal>
+						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.2H3zm0 13L10.5 19.6v-7.1H3zm8.4 1.2L21 21v-8.5h-9.6zm0-15.4v7.3H21V3z"/></svg>
+						<i class="dl-tag">For this device</i>
+						<b>Windows</b><span>Windows 10 and 11 · PC</span><em>Download for Windows</em>
+						<small class="dl-note">Run FlowState Setup. If Windows warns you, click More info, then Run anyway.</small>
+					</a>
+					<a class="dl-card tilt" data-os="android" href="https://github.com/digitalrewiredflowstate-sketch/flowstate-releases/releases/latest/download/FlowState.apk" data-reveal style="--d:.1s">
+						<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 1 0-.87-.5l-1.87 3.23a11.4 11.4 0 0 0-9.4 0L5.43 5.8a.5.5 0 1 0-.87.5L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+						<i class="dl-tag">For this device</i>
+						<b>Android</b><span>Android 7 and up · Phone</span><em>Download for Android</em>
+						<small class="dl-note">Open the downloaded file. Android asks once to allow installing from your browser.</small>
+					</a>
+				</div>
+				<p class="dl-apple" data-reveal>iPhone, iPad and Mac are coming later.</p>
+			</div>
+		</section>
+	</main>
+
+	<!-- ============ FOOTER ============ -->
+	<footer class="footer">
+		<div class="wrap footer-grid">
+			<div class="footer-brand">
+				<a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="34" height="26"><span>FlowState</span></a>
+				<p>Everything you work on, in one flow.</p>
+			</div>
+			<a class="rewired" id="rewiredLink" href="https://digitalrewired.com">
+				<span class="rw-k">More apps from</span>
+				<b>Digital Rewired</b>
+				<span class="rw-go" aria-hidden="true">→</span>
+			</a>
+		</div>
+		<div class="wrap footer-base">
+			<span>© <span id="year">2026</span> Digital Rewired. All rights reserved.</span>
+			<span>FlowState™ is a trademark of Digital Rewired.</span>
+		</div>
+	</footer>
+
+	<!-- Smooth scrolling and scroll animations (the page still works without them) -->
+	<!-- where you are on the page: one dot for each part; hover for its name, click to go there -->
+	<nav class="sec-line" id="secLine" aria-label="Where you are on the page"><span class="sl-track" aria-hidden="true"><i class="sl-fill"></i></span><ol></ol></nav>
+	<!-- up and down between the sections, the same as FlowState's own About pages -->
+	<div class="sec-nav" id="secNav" aria-label="Sections">
+		<button class="sec-step" data-step="-1" type="button" aria-label="Previous section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+		<div class="sec-page" aria-live="polite"><b>1</b><span>/</span><i>1</i></div>
+		<button class="sec-step" data-step="1" type="button" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+	<script>window.FS = window.FS || {};</script>
+	<script src="js/backgrounds.js" defer></script>
+	<script src="js/protoface.js" defer></script>
+	<script src="js/main.js" defer></script>
+	<script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
